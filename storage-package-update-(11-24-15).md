@@ -39,12 +39,12 @@ storage.Objects | storage.ObjectList
 
 Before | After
 ---|---
-storage.ACL(ctx, bucket, object) | client.Bucket(bucket).Object(object).ACL().List(ctx)
-storage.PutACLRule(ctx, bucket, object, entity, role) | client.Bucket(bucket).Object(object).ACL().Set(ctx, entity, role)
-storage.DeleteACLRule(ctx, bucket, object, entity) | client.Bucket(bucket).Object(object).ACL().Delete(ctx, entity)
-storage.BucketACL(ctx, bucket) | client.Bucket(bucket).ACL().List(ctx)
-storage.PutBucketACLRule(ctx, bucket, entity, role) | client.Bucket(bucket).ACL().Set(ctx, entity, role)
-storage.DeleteBucketACLRule(ctx, bucket, entity) | client.Bucket(bucket).ACL().Delete(ctx, entity)
-storage.DefaultACL(ctx, bucket) | client.Bucket(bucket).DefaultACL().List(ctx)
-storage.PutDefaultACLRule(ctx, bucket, entity, role) | client.Bucket(bucket).DefaultACL().Set(ctx, entity, role)
-storage.DeleteDefaultACLRule(ctx, bucket, entity) | client.Bucket(bucket).DefaultACL().Delete(ctx, entity)
+storage.ACL(ctx, bucket, object) | bucket.Object(object).ACL().List(ctx)
+storage.PutACLRule(ctx, bucket, object, entity, role) | bucket.Object(object).ACL().Set(ctx, entity, role)
+storage.DeleteACLRule(ctx, bucket, object, entity) | bucket.Object(object).ACL().Delete(ctx, entity)
+storage.BucketACL(ctx, bucket) | bucket.ACL().List(ctx)
+storage.PutBucketACLRule(ctx, bucket, entity, role) | bucket.ACL().Set(ctx, entity, role)
+storage.DeleteBucketACLRule(ctx, bucket, entity) | bucket.ACL().Delete(ctx, entity)
+storage.DefaultACL(ctx, bucket) | bucket.DefaultACL().List(ctx)
+storage.PutDefaultACLRule(ctx, bucket, entity, role) | bucket.DefaultACL().Set(ctx, entity, role)
+storage.DeleteDefaultACLRule(ctx, bucket, entity) | bucket.DefaultACL().Delete(ctx, entity)
