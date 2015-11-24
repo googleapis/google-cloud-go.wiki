@@ -1,4 +1,4 @@
-# google.golang.org/cloud/storage update guide (11/24/15)
+# google.golang.org/cloud/storage update guide
 
 The storage package has been modified to improve its [exported API](https://godoc.org/google.golang.org/cloud/storage). Existing users of the package will need to update their code.
 
