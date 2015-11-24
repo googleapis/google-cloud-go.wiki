@@ -1,5 +1,7 @@
 # google.golang.org/cloud/storage update guide
 
+**November 24, 2015**
+
 The storage package has been modified to improve its [exported API](https://godoc.org/google.golang.org/cloud/storage). Existing users of the package will need to update their code.
 
 The changes include adding the `Client` type and improving consistency across naming and use of Access Control Lists.
