@@ -87,10 +87,10 @@ if err == nil {
 1. List iterators should have a `SetPageToken(string)` method which sets the page token for the next List RPC. 
 1. You don't need to explicitly use page tokens if you just want consecutive pages: repeated calls to `NextPage` will accomplish that. You'll get the same behavior if you call `SetPageToken(NextPageToken())` between calls to `NextPage`.
 1. Again following standard Go convention, if `NextPage`’s second return value is non-`nil`, then the first must be `nil`.
-1. `NextPage` may return `(r, nil)` where `len(r) == 0`. In other words, there can be an empty page in the middle of the iteration.
-1. List iterators should have a `SetPageSize(int32)` method which sets the page size for all subsequent List RPCs from the current iterator. In the usual case, the page size is a maximum. Some iterators may choose, for user convenience, to return exactly that number of items (if they are available).
-1. List iterators are not required to be “smart” about interleaved calls to `Next` and `NextPage`. We expect users to call one consistently for the life of an iterator. 
+1. `NextPage` may return `(r, nil)` where `len(r) == 0`. In other words, there can be an empty page in the middle of the iteration (but see the next guideline).
+1. List iterators should have a `SetPageSize(int32)` method which sets the page size for all subsequent List RPCs from the current iterator. In clients that are intended to reflect the underlying API closely (e.g. generated ones), the page size is a maximum. Clients that aspire to be a higher-level wrapper on top of the API (e.g handwritten ones) should return exactly that number of items (if they are available).
+1. List iterators are not required to be “smart” about interleaved calls to `Next` and `NextPage`. That is, they need not support any particular semantics for a call to `Next` followed by a call to `NextPage`, or vice versa. We expect users to call one consistently for the life of an iterator. 
 1. An iterator may require clean-up work to happen after it completes, or if the user abandons it before reaching the end. Such an iterator should define a method named `Close`, with no arguments. `Close` may, but need not, have a single `error` return value. There should not be a `Close` method unless it is necessary, and it should not have an `error` return unless it might result in an error.
-1. If feasible, `Close` should support being called multiple times. If it can't be, that fact should be documented.
+1. If `Close` does not support being called multiple times, that should be documented.
 1. `Next` and `NextPage` are not required to be thread-safe, and `Close`, `Next` and `NextPage` are not required to be concurrently callable.
 1. Iterators may have fields and methods other than those described here if necessary.
