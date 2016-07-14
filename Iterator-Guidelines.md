@@ -143,9 +143,9 @@ The documentation comment for `SetPageSize` should be as follows:
 >SetPageSize sets the page size for all subsequent calls to NextPage.
 
 Page size semantics may differ across clients.
-In those intended to reflect the underlying API closely (e.g. machine-generated clients), the page size provided by `SetPageSize` is a maximum; fewer items may be returned in subsequent `NextPage` calls. Indeed, it is valid for  `NextPage` to return `(r, nil)` where `len(r) == 0`. In other words, there can be empty pages in the middle of the iteration. 
+In those intended to reflect the underlying API closely (e.g. machine-generated clients), the page size provided by `SetPageSize` is a maximum; fewer items may be returned in subsequent `NextPage` calls. Indeed, it is valid for  `NextPage` to return `(r, nil)` where `len(r) == 0`. In other words, there can be empty pages in the middle of the iteration. These clients should not impose a default page size; they should let the underlying service choose.
 
-Other clients aspire to be a higher-level wrapper on top of the API, built to favor user convenience over faithfulness to the underlying RPCs. The `NextPage` methods in such clients should return exactly the page size (if that many items are available), to facilitate the common use case of displaying pages of items in a web or command-line interface.
+Other clients aspire to be a higher-level wrapper on top of the API, built to favor user convenience over faithfulness to the underlying RPCs. The `NextPage` methods in such clients should return exactly the page size (if that many items are available), to facilitate the common use case of displaying pages of items in a web or command-line interface. They should specify a default page size in a constant named `DefaultPageSize`, to be used if `SetPageSize` is not called or is called with a value less than 1.
 
 For iterators that reflect the underlying API,  the documentation comment for `NextPage` should be as follows:
 >NextPage returns the next page of results. It will return at most the number of results specified by the last call to SetPageSize. If SetPageSize was never called or was called with a value less than 1, the page size is determined by the underlying service.
