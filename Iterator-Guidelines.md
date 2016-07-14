@@ -89,7 +89,11 @@ The first argument to the creating method should be a `context.Context`. The ite
 
 The creating method may accept other arguments after the context, as needed.
 
-In most cases, the creating method will simply create an instance of the iterator type and return it, leaving the initial work, including any RPCs, to the first call to `Next`. In other cases, a creating method may return an error along with the iterator.
+In most cases, the creating method will simply create an instance of the iterator type and return it, leaving the initial work, including any RPCs, to the first call to `Next`:
+```Go
+func (c *Client) Books(ctx context.Context, shelf string) *BookIterator { ... }
+```
+A creating method may return an error along with the iterator.
 
 # The `Next` Method 
 
