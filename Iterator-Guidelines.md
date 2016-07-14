@@ -87,7 +87,7 @@ The name of the creating method for a List iterator should be the plural of the 
 
 The first argument to the creating method should be a `context.Context`. The iterator will use that context throughout the iteration. In the unlikely event that neither the creating method nor the iterator make any RPCs, the context can be omitted.
 
-FIX: If iteration makes any RPCs, the iterator-creating method should accept call options in a final `...` parameter, and store them for subsequent RPCs.
+If iteration makes any RPCs, the iterator-creating method may accept call options in a final `...` parameter, and store them for subsequent RPCs.
 
 In most cases, the creating method will simply create an instance of the iterator type and return it, leaving the initial work, including any RPCs, to the first call to `Next`. In other cases, a creating method may return an error along with the iterator.
 
@@ -113,16 +113,14 @@ Iterators that support pagination, such as List iterators, should also have a `N
 ```Go
 func (it *BookIterator) NextPage() ([]*Book, error)
 ```
-FIX: Again, following standard Go convention, if `NextPage`’s second return value is non-`nil`, then the first must be `nil`.
 
-
-`NextPage` may return `(r, nil)` where `len(r) == 0`. In other words, there can be an empty page in the middle of the iteration (but see the next guideline).
+If `NextPage`'s second return value is neither `nil` nor `Done` (in other words, an actual error), then its first return value must be `nil`. If the second return value is `Done`, the first may be `nil` or a zero-length slice, or it may contain a final page of items. Hence loops with `NextPage` should check first for a true error, then process the list of items, and finally check for `Done`. See the third example above. 
 
 # Page Tokens
 
 Google API calls that support pagination typically return a next-page token, which can be passed to a subsequent RPC to obtain the next page of results. Iterators built on such RPCs should provide two methods to support this, `NextPageToken` and `SetPageToken`. Note that for a simple loop implementing page-by-page iteration as in the example above, explicit use of the page token is unnecessary; the iterator will perform the necessary manipulations (the equivalent of `SetPageToken(NextPageToken())`) itself. The page token methods are only necessary when an iteration needs to be resumed later, possibly in another process. 
 
-The `NextPageToken` method should take no aarguments and return the next-page token, typically a string:
+The `NextPageToken` method should take no arguments and return the next-page token, typically a string:
 ```Go
 func (it *BookIterator) NextPageToken() string
 ```
@@ -135,10 +133,14 @@ It should set the page token for the next RPC.
 
 # Page Size
 
-Iterators that support pagination should have a `SetPageSize(int32)` method which sets the page size for all subsequent RPCs from the current iterator. Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method. 
+Iterators that support pagination should have a `SetPageSize` method which sets the page size for all subsequent RPCs from the current iterator. It should take an `int32` argument and have no return value:
+```Go
+func (it *BookIterator) SetPageSize(int32)
+```
+Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method. 
 
 Page size semantics may differ across clients.
-In those intended to reflect the underlying API closely (e.g. generated ones), the page size provided by `SetPageSize` is a maximum; fewer items may be returned in subsequent `NextPage` calls. 
+In those intended to reflect the underlying API closely (e.g. machine-generated clients), the page size provided by `SetPageSize` is a maximum; fewer items may be returned in subsequent `NextPage` calls. Indeed, it is valid for  `NextPage` to return `(r, nil)` where `len(r) == 0`. In other words, there can be empty pages in the middle of the iteration. 
 
 Other clients aspire to be a higher-level wrapper on top of the API, built to favor user convenience over faithfulness to the underlying RPCs. The `NextPage` methods in such clients should return exactly the page size (if that many items are available), to facilitate the common use case of displaying pages of items in a web or command-line interface.
 
