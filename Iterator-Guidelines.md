@@ -1,4 +1,6 @@
-We'd like all cloud API clients written in Go to be as consistent with each other as possible. Since Go has no standard iterator pattern, there is a risk that different clients will express iteration in different ways. So we've come up with some guidelines.
+#Introduction 
+
+Google Cloud Platform API clients for Go should be as consistent as possible. Since Go has no standard iterator pattern, this document establishes guidelines for iterators.
 
 Most iterators will result from the standard Google APIs List method with the *pagination pattern*: each call to a List method for a resource returns a sequence (“page”) of resource items (e.g. Books) along with a “next-page token” that can be passed to the List method to retrieve the next page. 
 
@@ -37,14 +39,14 @@ Here is what iteration by pages looks like:
 it := client.Books(ctx, shelfName)
 for {
 	books, err := it.NextPage()
-	if err == library.Done {
-		break
-	}
-	if err != nil {
+	if err != nil && err != library.Done {
 		return err
 	}
 	for _, b := range books {
 		process(b)
+	}
+	if err == library.Done {
+		break
 	}
 }
 ```
@@ -63,7 +65,7 @@ it := client.Books(ctx, shelfName)
 it.SetPageSize(25)
 it.SetPageToken(token)
 books, err := it.NextPage()
-if err == nil {
+if err == nil || err == library.Done {
 	display(books, it.NextPageToken())
 }
 ```
