@@ -87,7 +87,7 @@ The name of the creating method for a List iterator should be the plural of the 
 
 The first argument to the creating method should be a `context.Context`. The iterator will use that context throughout the iteration. In the unlikely event that neither the creating method nor the iterator make any RPCs, the context can be omitted.
 
-If iteration makes any RPCs, the iterator-creating method may accept call options in a final `...` parameter, and store them for subsequent RPCs.
+The creating method may accept other arguments after the context, as needed.
 
 In most cases, the creating method will simply create an instance of the iterator type and return it, leaving the initial work, including any RPCs, to the first call to `Next`. In other cases, a creating method may return an error along with the iterator.
 
