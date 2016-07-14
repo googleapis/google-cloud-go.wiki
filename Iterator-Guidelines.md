@@ -96,7 +96,7 @@ In most cases, the creating method will simply create an instance of the iterato
 An iterator over values of type `T` will have a method called `Next` that returns `(T, error)`. For example,
 
 ```Go
-func (it *BookIterator) Next() (*Book, error)
+func (it *BookIterator) Next() (*Book, error) { ... }
 ```
 
 `Next` will typically have no arguments, but it may in some cases. (For example, the Datastore iterator's `Next` method takes an argument into which it copies the entity.) None of the arguments should be a context, because `Next` should use the context passed when the iterator was created.
@@ -111,25 +111,10 @@ If feasible, the user should be able to continue calling `Next` even if it retur
 
 Iterators that support pagination, such as List iterators, should also have a `NextPage` method that returns `([]`*Resource*`, error)`. For example,
 ```Go
-func (it *BookIterator) NextPage() ([]*Book, error)
+func (it *BookIterator) NextPage() ([]*Book, error) { ... }
 ```
 
 If `NextPage`'s second return value is neither `nil` nor `Done` (in other words, an actual error), then its first return value must be `nil`. If the second return value is `Done`, the first may be `nil` or a zero-length slice, or it may contain a final page of items. Hence loops with `NextPage` should check first for a true error, then process the list of items, and finally check for `Done`. See the third example above. 
-
-# Page Tokens
-
-Google API calls that support pagination typically return a next-page token, which can be passed to a subsequent RPC to obtain the next page of results. Iterators built on such RPCs should provide two methods to support this, `NextPageToken` and `SetPageToken`. Note that for a simple loop implementing page-by-page iteration as in the example above, explicit use of the page token is unnecessary; the iterator will perform the necessary manipulations (the equivalent of `SetPageToken(NextPageToken())`) itself. The page token methods are only necessary when an iteration needs to be resumed later, possibly in another process. 
-
-The `NextPageToken` method should take no arguments and return the next-page token, typically a string:
-```Go
-func (it *BookIterator) NextPageToken() string
-```
-
-The `SetPageToken` method should accept a string and have no return value:
-```Go
-func (it *BookIterator) SetPageToken(string)
-```
-It should set the page token for the next RPC. 
 
 # Page Size
 
@@ -144,16 +129,40 @@ In those intended to reflect the underlying API closely (e.g. machine-generated 
 
 Other clients aspire to be a higher-level wrapper on top of the API, built to favor user convenience over faithfulness to the underlying RPCs. The `NextPage` methods in such clients should return exactly the page size (if that many items are available), to facilitate the common use case of displaying pages of items in a web or command-line interface.
 
-# The `Close` Method
+# Page Tokens
 
-An iterator may require clean-up work to happen after it completes, or if the user abandons it before reaching the end. Such an iterator should define a method named `Close`, with no arguments. `Close` may, but need not, have a single `error` return value. There should not be a `Close` method unless it is necessary, and it should not have an `error` return unless it might result in an error.
+Google API calls that support pagination typically return a next-page token, which can be passed to a subsequent RPC to obtain the next page of results. Iterators built on such RPCs should provide two methods to support this, `NextPageToken` and `SetPageToken`. Note that for a simple loop implementing page-by-page iteration as in the example above, explicit use of the page token is unnecessary; the iterator will perform the necessary manipulations (the equivalent of `SetPageToken(NextPageToken())`) itself. The page token methods are only necessary when an iteration needs to be resumed later, possibly in another process. 
 
-If `Close` does not support being called multiple times, that should be documented.
+The `NextPageToken` method should take no arguments and return the next-page token, typically a string:
+```Go
+func (it *BookIterator) NextPageToken() string
+```
+
+The `SetPageToken` method should accept a string and have no return value:
+```Go
+func (it *BookIterator) SetPageToken(string) { ... }
+```
+It should set the page token for the next RPC. 
+
+# The `Close` and `Stop` Methods
+
+An iterator may require clean-up work to happen after it completes, or if the user abandons it before reaching the end. The iterator type should have a method of no arguments that performs this clean-up.
+
+If the clean-up work can result in an error that should be returned, the method should be named `Close`. If no error is possible (or if the error is to be exposed in another way), the method should be named `Stop`:
+```Go
+func (it *CleanupWithErrorIterator) Close() error { ... }
+
+func (it *CleanupNoErrorIterator) Stop() { ... }
+```
+
+If an iterator does not require clean-up, it should define neither `Close` nor `Stop`.
+
+If `Close` or `Stop` does not support being called multiple times, that should be documented.
 
 # Other Guidelines
 
 If an iterator supports both `Next` and `NextPage`,  it is required to be “smart” about interleaved calls to those methods. That is, they need not support any particular semantics for a call to `Next` followed by a call to `NextPage`, or vice versa. For the life a single iterator, we expect users to call only `Next`, or only `NextPage`.
 
-The `Next` and `NextPage` methods are not required to be thread-safe, and `Close`, `Next` and `NextPage` are not required to be concurrently callable.
+The `Next` and `NextPage` methods are not required to be thread-safe, and `Close` (or `Stop`), `Next` and `NextPage` are not required to be concurrently callable.
 
 Iterators may have fields and methods other than those described here.
