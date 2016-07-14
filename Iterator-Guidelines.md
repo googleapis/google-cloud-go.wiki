@@ -107,6 +107,17 @@ A special error value returned by `Next` signals the successful end of the itera
 
 If feasible, the user should be able to continue calling `Next` even if it returns an error that is not `Done`. If that is not feasible, it should be so documented.
 
+The documentation comment for `Next` should be as follows:
+
+>Next returns the next result. Its second return value is Done if there are no more results. Once Next returns Done, all subsequent calls will return Done.
+>
+>Internally, Next retrieves results in bulk. You can call SetPageSize as a
+performance hint to affect how many results are retrieved in a single RPC.
+>
+>SetPageToken should not be called when using Next.
+>
+>Next and NextPage should not be used with the same iterator.
+
 # The `NextPage` Method
 
 Iterators that support pagination, such as List iterators, should also have a `NextPage` method that returns `([]`*Resource*`, error)`. For example,
@@ -114,7 +125,11 @@ Iterators that support pagination, such as List iterators, should also have a `N
 func (it *BookIterator) NextPage() ([]*Book, error) { ... }
 ```
 
-If `NextPage`'s second return value is neither `nil` nor `Done` (in other words, an actual error), then its first return value must be `nil`. If the second return value is `Done`, the first may be `nil` or a zero-length slice, or it may contain a final page of items. Hence loops with `NextPage` should check first for a true error, then process the list of items, and finally check for `Done`. See the third example above. 
+If `NextPage`'s second return value is neither `nil` nor `Done` (in other words, an actual error), then its first return value must be `nil`. If the second return value is `Done`, the first may be `nil` or a zero-length slice, or it may contain a final page of items. Hence loops with `NextPage` should check first for a true error, then process the list of items, and finally check for `Done`. See the third example above.
+
+After `NextPage` returns `Done`, all subsequent calls to `NextPage` should return `(nil, Done)`.
+
+See the next section for the recommended documentation comment for `NextPage`.
 
 # Page Size
 
@@ -124,10 +139,26 @@ func (it *BookIterator) SetPageSize(int32)
 ```
 Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method. 
 
+The documentation comment for `SetPageSize` should be as follows:
+>SetPageSize sets the page size for all subsequent calls to NextPage.
+
 Page size semantics may differ across clients.
 In those intended to reflect the underlying API closely (e.g. machine-generated clients), the page size provided by `SetPageSize` is a maximum; fewer items may be returned in subsequent `NextPage` calls. Indeed, it is valid for  `NextPage` to return `(r, nil)` where `len(r) == 0`. In other words, there can be empty pages in the middle of the iteration. 
 
 Other clients aspire to be a higher-level wrapper on top of the API, built to favor user convenience over faithfulness to the underlying RPCs. The `NextPage` methods in such clients should return exactly the page size (if that many items are available), to facilitate the common use case of displaying pages of items in a web or command-line interface.
+
+For iterators that reflect the underlying API,  the documentation comment for `NextPage` should be as follows:
+>NextPage returns the next page of results. It will return at most the number of results specified by the last call to SetPageSize. If SetPageSize was never called or was called with a value less than 1, the page size is determined by the underlying service.
+>
+>NextPage may return a second return value of Done along with the last page of results.
+>
+>After NextPage returns Done, all subsequent calls to NextPage will return (nil, Done).
+>
+>Next and NextPage should not be used with the same iterator.
+
+For iterators that return the exact page size, the first paragraph should instead read:
+
+>NextPage returns the next page of results. It will return exactly the number of results specified by the last call to SetPageSize, unless there are not enough results available. If SetPageSize was never called or was called with a value less than 1, it uses DefaultPageSize.
 
 # Page Tokens
 
@@ -143,6 +174,12 @@ The `SetPageToken` method should accept a string and have no return value:
 func (it *BookIterator) SetPageToken(string) { ... }
 ```
 It should set the page token for the next RPC. 
+
+The documentation comment for `NextPageToken` should be as follows:
+>NextPageToken returns a page token that can be used with SetPageToken to resume iteration from the next page. It returns the empty string if there are no more pages.
+
+The documentation comment for `SetPageToken` should be as follows:
+>SetPageToken sets the page token for the next call to NextPage, to resume the iteration from a previous point.
 
 # The `Close` and `Stop` Methods
 
