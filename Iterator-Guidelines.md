@@ -85,7 +85,7 @@ Typically, the client will have a single method that returns an iterator of a pa
 
 The name of the creating method for a List iterator should be the plural of the resource, e.g. `Books` (not `ListBooks`, which is a bit verbose for Go). For other kinds of iterators, the name of the creating method should be a plural noun, but a different name can be used if it makes more sense.
 
-The first argument to the creating method should be a `context.Context`. The iterator will use that context throughout the iteration. In the unlikely event that neither the creating method nor the iterator make any RPCs, the context can be omitted.
+The first argument to the creating method should be a `context.Context`. The iterator will use that context throughout the iteration. In the unlikely event that neither the creating method nor the iterator makes any RPCs, the context can be omitted.
 
 The creating method may accept other arguments after the context, as needed.
 
@@ -202,8 +202,8 @@ If `Close` or `Stop` does not support being called multiple times, that should b
 
 # Other Guidelines
 
-If an iterator supports both `Next` and `NextPage`,  it is required to be “smart” about interleaved calls to those methods. That is, they need not support any particular semantics for a call to `Next` followed by a call to `NextPage`, or vice versa. For the life a single iterator, we expect users to call only `Next`, or only `NextPage`.
+If an iterator supports both `Next` and `NextPage`,  it is not required to be “smart” about interleaved calls to those methods. That is, it need not support any particular semantics for a call to `Next` followed by a call to `NextPage`, or vice versa. For the life a single iterator, we expect users to call only `Next`, or only `NextPage`.
 
-The `Next` and `NextPage` methods are not required to be thread-safe, and `Close` (or `Stop`), `Next` and `NextPage` are not required to be concurrently callable.
+None of the iterator methods are required to be thread-safe, and `Close` (or `Stop`), `Next` and `NextPage` are not required to be concurrently callable.
 
 Iterators may have fields and methods other than those described here.
