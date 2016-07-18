@@ -154,9 +154,7 @@ Other clients aspire to be a higher-level wrapper on top of the API, built to fa
 For iterators that reflect the underlying API,  the documentation comment for `NextPage` should be as follows:
 >NextPage returns the next page of results. It will return at most the number of results specified by the last call to SetPageSize. If SetPageSize was never called or was called with a value less than 1, the page size is determined by the underlying service.
 >
->NextPage may return a second return value of Done along with the last page of results.
->
->After NextPage returns Done, all subsequent calls to NextPage will return (nil, Done).
+>NextPage may return a second return value of Done along with the last page of results. After NextPage returns Done, all subsequent calls to NextPage will return (nil, Done).
 >
 >Next and NextPage should not be used with the same iterator.
 
