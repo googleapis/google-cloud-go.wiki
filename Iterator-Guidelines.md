@@ -137,9 +137,9 @@ See the next section for the recommended documentation comment for `NextPage`.
 
 # Page Size
 
-Iterators that support pagination should have a `SetPageSize` method which sets the page size for all subsequent RPCs from the current iterator. It should take an `int32` argument and have no return value:
+Iterators that support pagination should have a `SetPageSize` method which sets the page size for all subsequent RPCs from the current iterator. It should take an `int` argument and have no return value:
 ```Go
-func (it *BookIterator) SetPageSize(int32)
+func (it *BookIterator) SetPageSize(int)
 ```
 Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method. 
 
