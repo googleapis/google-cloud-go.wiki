@@ -141,7 +141,12 @@ Iterators that support pagination should have a `SetPageSize` method which sets 
 ```Go
 func (it *BookIterator) SetPageSize(int)
 ```
-Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method. 
+Callers who use only the iterator's `Next` method should treat `SetPageSize` as a hint, much as a buffer size argument in an I/O method.
+
+If the underlying RPC takes an `int32` page size, the argument is silently truncated:
+```
+req.PageSize = int32(arg)
+```
 
 The documentation comment for `SetPageSize` should be as follows:
 >SetPageSize sets the page size for all subsequent calls to NextPage.
