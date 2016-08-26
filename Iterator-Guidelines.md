@@ -40,15 +40,15 @@ Iteration by pages is done with an `iterator.Pager`:
 it := client.Books(ctx, shelfName)
 p := iterator.NewPager(it, pageSize, "") 
 for {
-        var books []*library.Book
-        pageToken, err := p.NextPage(&books)
-	if err != nil {
+    var books []*library.Book
+    nextPageToken, err := p.NextPage(&books)
+    if err != nil {
 		return err
-	}
+    }
 	for _, b := range books {
 		process(b)
 	}
-	if pageToken == "" {
+	if nextPageToken == "" {
 		break
 	}
 }
@@ -121,7 +121,7 @@ The documentation comment for `Next` should be as follows:
 
 # The `PageInfo` Method
 
-Iterators that support pagination, such as List iterators, should also have a `PageInfo` method that returns an `*iterator.PageInfo`. For details, see the [iterator package documentation](https://godoc.org/google.golang.org/api/iterator).
+Iterators that support pagination, such as List iterators, should also have a `PageInfo` method that returns an `*iterator.PageInfo`. For details, see the [iterator package documentation](https://godoc.org/google.golang.org/api/iterator) and source.
 
 # The `Close` and `Stop` Methods
 
