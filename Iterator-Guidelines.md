@@ -27,14 +27,18 @@ The unique error `Done` indicating the end of iteration is in the `google.golang
 Here's the same code using a switch:
 ```Go
 it := client.Books(ctx, shelfName)
-loop: for {
+loop:
+for {
 	book, err := it.Next()
 	switch err {
-	case nil: process(book)
-	case iterator.Done: break loop
-	default: return err
-}
-```
+	case nil:
+		process(book)
+	case iterator.Done:
+		break loop
+	default:
+		return err
+	}
+}```
 Iteration by pages is done with an `iterator.Pager`:
 ```Go
 it := client.Books(ctx, shelfName)
