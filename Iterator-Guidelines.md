@@ -144,6 +144,6 @@ If `Close` or `Stop` does not support being called multiple times, that should b
 
 # Other Guidelines
 
-None of the iterator methods are required to be thread-safe, and `Close` (or `Stop`) and `Next` are not required to be concurrently callable.
+None of the iterator methods are required to be safe for concurrent use by different goroutines, and `Close` (or `Stop`) and `Next` are not required to be concurrently callable.
 
 Iterators may have fields and methods other than those described here.
