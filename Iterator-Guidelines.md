@@ -127,6 +127,10 @@ The documentation comment for `Next` should be as follows:
 
 Iterators that support pagination, such as List iterators, should also have a `PageInfo` method that returns an `*iterator.PageInfo`. For details, see the [iterator package documentation](https://godoc.org/google.golang.org/api/iterator) and source.
 
+The documentation comment for `PageInfo` should be as follows:
+
+>PageInfo supports pagination. See the google.golang.org/api/iterator package for details. 
+
 # The `Close` and `Stop` Methods
 
 An iterator may require clean-up work to happen after it completes, or if the user abandons it before reaching the end. The iterator type should have a method of no arguments that performs this clean-up.
