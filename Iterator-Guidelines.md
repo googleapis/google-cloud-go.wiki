@@ -38,7 +38,8 @@ for {
 	default:
 		return err
 	}
-}```
+}
+```
 Iteration by pages is done with an `iterator.Pager`:
 ```Go
 it := client.Books(ctx, shelfName)
