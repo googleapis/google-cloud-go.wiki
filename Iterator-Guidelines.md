@@ -1,4 +1,4 @@
-#Introduction 
+# Introduction 
 
 The Google Cloud Client Libraries for Go should be as consistent as possible. Since Go has no standard iterator pattern, this document establishes guidelines for iterators.
 
