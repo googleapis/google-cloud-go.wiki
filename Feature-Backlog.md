@@ -4,4 +4,4 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 
 ### Error Reporting
 
-- [Accept user provided stacktrace](#806)
+- [Accept user provided stacktrace](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/806)
