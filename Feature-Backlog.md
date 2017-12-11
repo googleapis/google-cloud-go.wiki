@@ -24,3 +24,4 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 
 - [datastore: log RPCs](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/477)
 
+- [datastore: SaveStruct exits on first error when saving fields](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/496)
