@@ -8,7 +8,7 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 
 - [monitoring: Improving the monitoring client library API](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/730)
 
--[storage: Allow users to Put and Write with predefined ACL rules](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/61)
+- [storage: Allow users to Put and Write with predefined ACL rules](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/61)
 
 - [datastore: document metadata operations](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/106)
 
