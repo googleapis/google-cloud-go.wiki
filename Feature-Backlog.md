@@ -18,6 +18,4 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 
 - [datastore: local test harness against emulators](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/224)
 
-- [bigtable: provide a README for the search example](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/252)
-
 - [logging: consider unmarshaling structpb.Struct into map[string]interface{}](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/339)
