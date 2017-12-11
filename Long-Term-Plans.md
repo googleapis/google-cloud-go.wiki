@@ -1,0 +1,1 @@
+- Drop Go 1.6 and 1.7 ([#757](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/757))
