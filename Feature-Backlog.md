@@ -13,3 +13,11 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [datastore: document metadata operations](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/106)
 
 - [pubsub: errors do not provide enough info](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/133)
+
+- [bigtable: document connection pool](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/752)
+
+- [datastore: local test harness against emulators](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/224)
+
+- [bigtable: provide a README for the search example](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/252)
+
+- [logging: consider unmarshaling structpb.Struct into map[string]interface{}](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/339)
