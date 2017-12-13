@@ -25,3 +25,10 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [datastore: log RPCs](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/477)
 
 - [datastore: SaveStruct exits on first error when saving fields](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/496)
+
+- [pubsub: add optional check for leaked messages](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/563)
+
+- [storage: compute hash on write dynamically](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/597)
+
+- [logging: write correlation-id with log entry metadata](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/626)
+
