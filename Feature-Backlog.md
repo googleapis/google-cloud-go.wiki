@@ -35,3 +35,11 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [datastore: support conversion of protobuf ptypes directly](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/680)
 
 - [bigtable: expose a lookup-by-column convenience method](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/301)
+
+- [Test top 4 APIs on GAE Flex, GKE, and GCE](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/557)
+
+- [logging: automatically detect GKE and GAE Flex resources](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/650)
+
+- [internal: move bundler from google.golang.org/api/support/bundler](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/685)
+
+- [consider autoclosing pull requests](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/715)
