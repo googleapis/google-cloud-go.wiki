@@ -33,3 +33,5 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [logging: write correlation-id with log entry metadata](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/626)
 
 - [datastore: support conversion of protobuf ptypes directly](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/680)
+
+- [bigtable: expose a lookup-by-column convenience method](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/301)
