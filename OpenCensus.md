@@ -49,7 +49,7 @@ if err != nil {
 
 ## Stats
 
-OpenCensus automatically collects stats about the gRPC clients. In order to collect the recorded stats from the instrumented packages, you need to subscribe to the stats views provided from the gRPC integrations for the gRPC clients.
+OpenCensus automatically collects stats about the gRPC clients (all except for `bigquery` and `storage`). In order to collect the recorded stats from the instrumented packages, you need to subscribe to the stats views provided from the gRPC integrations for the gRPC clients.
 
 All available client views are at the [grpcstats](https://godoc.org/go.opencensus.io/plugin/grpc/grpcstats) package.
 
