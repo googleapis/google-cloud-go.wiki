@@ -1,0 +1,55 @@
+Google Cloud client libraries provide stats and traces with the use of [OpenCensus][opencensus] instrumentation framework. Stats and trace collection is available from the following packages.
+
+* [spanner](https://godoc.org/cloud.google.com/go/spanner)
+
+## Traces
+
+
+In order to upload the collected traces, users need to register a trace exporter. OpenCensus provides support for various tracing backends including [Stackdriver Trace][st]. See the trace [exporters](https://godoc.org/go.opencensus.io/exporter/trace) listing to an exporter for the backend of your choice.
+
+For example, in order to upload traces to the Stackdriver Trace, register a trace exporter in your main program:
+
+```
+import (
+	"go.opencensus.io/exporter/trace/stackdriver"
+	"go.opencensus.io/trace"
+)
+
+exporter, err := stackdriver.NewExporter(stackdriver.Options{ProjectID: "google-cloud-project-id"})
+if err != nil {
+	log.Fatal(err)
+}
+trace.RegisterExporter(exporter)
+```
+
+## Stats
+
+OpenCensus automatically collects stats about the gRPC clients. In order to collect the recorded stats from the instrumented packages, you need to subscribe to the stats views provided from the gRPC integrations for the gRPC clients.
+
+For example, subscribe to collect client request count:
+
+```
+if err := grpcstats.RPCClientRequestCountView.Subscribe(); err != nil {
+	log.Fatal(err)
+}
+```
+
+Then, you can use the [exporter of your choice](https://godoc.org/go.opencensus.io/exporter/stats) to upload the collected stats to a metric collection backend.
+
+In order to upload data to Stackdriver Monitoring, register the Stackdriver Monitoring exporter in your main program:
+
+```
+import (
+	"go.opencensus.io/exporter/stats/stackdriver"
+	"go.opencensus.io/stats"
+)
+
+exporter, err := stackdriver.NewExporter(stackdriver.Options{ProjectID: "google-cloud-project-id"})
+if err != nil {
+	log.Fatal(err)
+}
+stats.RegisterExporter(exporter)
+```
+
+[opencensus]: http://opencensus.io
+[st]: https://cloud.google.com/trace/
