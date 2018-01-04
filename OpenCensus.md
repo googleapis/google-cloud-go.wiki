@@ -7,7 +7,7 @@ Google Cloud client libraries provide stats and traces with the use of [OpenCens
 
 In order to upload the collected traces, users need to register a trace exporter. OpenCensus provides support for various tracing backends including [Stackdriver Trace][st]. See the trace [exporters](https://godoc.org/go.opencensus.io/exporter/trace) listing to an exporter for the backend of your choice.
 
-For example, in order to upload traces to the Stackdriver Trace, register a trace exporter in your main program:
+For example, in order to upload traces to the Stackdriver Trace, register a trace exporter in your main program. The Stackdriver exporter requires you to [enable](https://console.cloud.google.com/apis/dashboard) the Stackdriver Trace API on the Cloud Console and enable [ADC](https://developers.google.com/identity/protocols/application-default-credentials) for auth.
 
 ```
 import (
@@ -36,7 +36,7 @@ if err := grpcstats.RPCClientRequestCountView.Subscribe(); err != nil {
 
 Then, you can use the [exporter of your choice](https://godoc.org/go.opencensus.io/exporter/stats) to upload the collected stats to a metric collection backend.
 
-As an example, in order to upload data to Stackdriver Monitoring, register the Stackdriver Monitoring exporter in your main program:
+As an example, in order to upload data to Stackdriver Monitoring, register the Stackdriver Monitoring exporter in your main program. The Stackdriver exporter requires you to [enable](https://console.cloud.google.com/apis/dashboard) the Stackdriver Monitoring API on the Cloud Console and enable [ADC](https://developers.google.com/identity/protocols/application-default-credentials) for auth.
 
 ```
 import (
