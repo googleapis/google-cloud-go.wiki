@@ -22,31 +22,6 @@ if err != nil {
 trace.RegisterExporter(exporter)
 ```
 
-Calls can trace an existing span if the provided context contains an OpenCensus span.
-
-```
-import (
-	"cloud.google.com/go/spanner"
-	"go.opencensus.io/trace"
-)
-
-client, err := spanner.NewClient(ctx, "projects/P/instances/I/databases/D")
-if err != nil {
-    log.Fatal(err)
-}
-defer client.Close()
-
-ctx = trace.StartSpan(ctx, "foo")
-defer trace.EndSpan(ctx)
-
-// Do other work here...
-
-row, err := client.Single().ReadRow(ctx, "Users", spanner.Key{"alice"}, []string{"email"})
-if err != nil {
-    log.Fatal(err)
-}
-``` 
-
 ## Stats
 
 OpenCensus automatically collects stats about the gRPC clients (all except for `bigquery` and `storage`). In order to collect the recorded stats from the instrumented packages, you need to subscribe to the stats views provided from the gRPC integrations for the gRPC clients.
