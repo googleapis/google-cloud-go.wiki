@@ -36,13 +36,12 @@ if err != nil {
 }
 defer client.Close()
 
-ctx = trace.StartSpan(ctx, "/foo")
+ctx = trace.StartSpan(ctx, "foo")
 defer trace.EndSpan(ctx)
 
 // Do other work here...
 
-row, err := client.Single().ReadRow(ctx, "Users",
-    spanner.Key{"alice"}, []string{"email"})
+row, err := client.Single().ReadRow(ctx, "Users", spanner.Key{"alice"}, []string{"email"})
 if err != nil {
     log.Fatal(err)
 }
