@@ -22,7 +22,7 @@ if err != nil {
 trace.RegisterExporter(exporter)
 ```
 
-Calls can keep tracing an existing span if the provided context contains an OpenCensus span.
+Calls can trace an existing span if the provided context contains an OpenCensus span.
 
 ```
 import (
@@ -38,6 +38,8 @@ defer client.Close()
 
 ctx = trace.StartSpan(ctx, "/foo")
 defer trace.EndSpan(ctx)
+
+// Do other work here...
 
 row, err := client.Single().ReadRow(ctx, "Users",
     spanner.Key{"alice"}, []string{"email"})
