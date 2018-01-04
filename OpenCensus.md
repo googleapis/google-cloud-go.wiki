@@ -26,7 +26,7 @@ trace.RegisterExporter(exporter)
 
 OpenCensus automatically collects stats about the gRPC clients. In order to collect the recorded stats from the instrumented packages, you need to subscribe to the provided stats views.
 
-Each package can provide its own views and all available client views provided from gRPC are at the [grpcstats](https://godoc.org/go.opencensus.io/plugin/grpc/grpcstats) package.
+Each package can provide its own views and all available client views provided from gRPC are at the [grpcstats](https://godoc.org/go.opencensus.io/plugin/grpc/grpcstats) package. Users can also create views based on measures provided by using [NewView](https://godoc.org/go.opencensus.io/stats#NewView).
 
 For example, subscribe to collect client request count:
 
