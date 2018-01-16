@@ -53,5 +53,10 @@ if err != nil {
 stats.RegisterExporter(exporter)
 ```
 
+An entire example program is available as a [gist](https://gist.github.com/rakyll/eff14713ba5cc09651677ccd32423838).
+
+
+
+
 [opencensus]: http://opencensus.io
 [st]: https://cloud.google.com/trace/
