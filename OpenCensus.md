@@ -53,7 +53,7 @@ if err != nil {
 stats.RegisterExporter(exporter)
 ```
 
-An entire example program is available as a [gist](https://gist.github.com/rakyll/eff14713ba5cc09651677ccd32423838).
+An entire reference program is available as an [example](https://github.com/GoogleCloudPlatform/golang-samples/tree/master/opencensus/opencensus_spanner_quickstart).
 
 
 
