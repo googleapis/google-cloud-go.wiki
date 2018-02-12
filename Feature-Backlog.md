@@ -43,5 +43,3 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [internal: move bundler from google.golang.org/api/support/bundler](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/685)
 
 - [consider autoclosing pull requests](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/715)
-
-- [datastore: Support insert and update](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/872)
