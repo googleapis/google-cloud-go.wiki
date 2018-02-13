@@ -11,14 +11,14 @@ For example, in order to upload stats and traces to Stackdriver, register a trac
 import (
 	"go.opencensus.io/exporter/stackdriver"
 	"go.opencensus.io/trace"
-	"go.opencensus.io/stats"
+	"go.opencensus.io/stats/view"
 )
 
 exporter, err := stackdriver.NewExporter(stackdriver.Options{ProjectID: "google-cloud-project-id"})
 if err != nil {
 	log.Fatal(err)
 }
-stats.RegisterExporter(exporter)
+view.RegisterExporter(exporter)
 trace.RegisterExporter(exporter)
 ```
 
@@ -36,7 +36,9 @@ Each package can provide its own views and all available client views provided f
 For example, subscribe to collect client request count:
 
 ```
-if err := grpcstats.RPCClientRequestCountView.Subscribe(); err != nil {
+import "go.opencensus.io/plugin/ocgrpc"
+
+if err := ocgrpc.RPCClientRequestCountView.Subscribe(); err != nil {
 	log.Fatal(err)
 }
 ```
