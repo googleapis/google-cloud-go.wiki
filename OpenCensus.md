@@ -36,9 +36,12 @@ Each package can provide its own views and all available client views provided f
 For example, subscribe to collect client request count:
 
 ```
-import "go.opencensus.io/plugin/ocgrpc"
+import (
+    "go.opencensus.io/plugin/ocgrpc"
+    "go.opencensus.io/stats/view"
+)
 
-if err := ocgrpc.RPCClientRequestCountView.Subscribe(); err != nil {
+if err := view.Subscribe(ocgrpc.RPCClientRequestCountView); err != nil {
 	log.Fatal(err)
 }
 ```
