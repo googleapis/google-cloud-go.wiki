@@ -41,7 +41,7 @@ import (
     "go.opencensus.io/stats/view"
 )
 
-if err := view.Subscribe(ocgrpc.RPCClientRequestCountView); err != nil {
+if err := view.Register(ocgrpc.RPCClientRequestCountView); err != nil {
 	log.Fatal(err)
 }
 ```
