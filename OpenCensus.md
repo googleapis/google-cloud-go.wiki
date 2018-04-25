@@ -1,6 +1,4 @@
-Google Cloud client libraries provide stats and traces with the use of the [OpenCensus][opencensus] instrumentation framework. Stats and trace collection is available from the following packages:
-
-* [spanner](https://godoc.org/cloud.google.com/go/spanner)
+Google Cloud client libraries provide stats and traces with the use of the [OpenCensus][opencensus] instrumentation framework. 
 
 In order to upload the collected data, users need to register a Stackdriver exporter. OpenCensus provides support for various tracing and metric collection backends including Stackdriver Trace and Monitoring. See the [exporters](https://godoc.org/go.opencensus.io/exporter) listing to find an exporter for the backend of your choice.
 
@@ -9,7 +7,7 @@ For example, in order to upload stats and traces to Stackdriver, register a trac
 
 ```
 import (
-	"go.opencensus.io/exporter/stackdriver"
+	"contrib.go.opencensus.io/exporter/stackdriver"
 	"go.opencensus.io/trace"
 	"go.opencensus.io/stats/view"
 )
