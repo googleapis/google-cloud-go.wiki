@@ -43,3 +43,5 @@ We welcome contributions! If you want to work on a feature, follow the link to t
 - [internal: move bundler from google.golang.org/api/support/bundler](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/685)
 
 - [consider autoclosing pull requests](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/715)
+
+- [add test to check if all vanity URLs are working](https://github.com/GoogleCloudPlatform/google-cloud-go/issues/467)
