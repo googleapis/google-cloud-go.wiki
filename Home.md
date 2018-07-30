@@ -1,1 +1,1 @@
-Welcome to the gcloud-golang wiki!
+Welcome to the google-cloud-go wiki!
