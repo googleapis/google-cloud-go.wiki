@@ -16,13 +16,13 @@ This is the maximum amount of time that the client will extend a message's deadl
 
 ## Subscription.ReceiveSettings.MaxOutstandingMessages
 
-This is the maximum amount of messages that have been passed to the callback function that have not yet been acked or nacked. Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "buffer overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC.
+This is the maximum amount of messages that have been passed to the callback function that have not yet been acked or nacked. Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "message overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC. For example, if the client has room for 3 messages, but calls `server.receive` and gets 50 messages, there's not much it can do but hold on to the extra 47 until other messages get acked/nacked.
 
 This value is set by default to a fairly conservatively low number. We strongly encourage setting this number as high as memory allows, since a low setting will artificially rate limit reception. Setting this value to -1 causes it to be unbounded.
 
 ## Subscription.ReceiveSettings.MaxOutstandingBytes
 
-This is the maximum amount of bytes that have been passed to the callback function that have not yet been acked or nacked. Note that the same buffer overflow can occur with `MaxOutstandingBytes` as with `MaxOutstandingMessages`.
+This is the maximum amount of bytes that have been passed to the callback function that have not yet been acked or nacked. Note that the same message overflow can occur with `MaxOutstandingBytes` as with `MaxOutstandingMessages`.
 
 The same advice as with `MaxOutstandingMessages` applies. Setting this value to -1 causes it to be unbounded.
 
@@ -30,7 +30,7 @@ The same advice as with `MaxOutstandingMessages` applies. Setting this value to 
 
 This is the number of goroutines that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
 
-We generally encourage higher `NumGoroutines` values as CPU availability allows, since a low `NumGoroutines` value may cause a bottleneck. Note that higher values of `NumGoroutines` may cause greater buffer overflow.
+We generally encourage higher `NumGoroutines` values as CPU availability allows, since a low `NumGoroutines` value may cause a bottleneck to reception. However, an overly high value may negatively impact systems. Each goroutine has a chance to cause more messages to be received than can be processed by the caller. These messages sit idle until a message being processed is acked. This is unfortunate: it be better for the system if they had not been pulled by the busy client, and instead been pulled by another (less busy) client and that would immediately work on them.
 
 # General tips
 
