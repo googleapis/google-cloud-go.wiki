@@ -16,13 +16,17 @@ This is the maximum amount of time that the client will extend a message's deadl
 
 ## Subscription.ReceiveSettings.MaxOutstandingMessages
 
-This is the maximum amount of messages that have been passed to the callback function that have not yet been acked or nacked. Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "message overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC. For example, if the client has room for 3 messages, but calls `server.receive` and gets 50 messages, there's not much it can do but hold on to the extra 47 until other messages get acked/nacked.
+This is the maximum amount of messages that are allowed to be processed by the callback function at a time. Once this limit is reached, the client waits for messages to be acked or nacked by the callback before requesting more messages from the server.
+
+Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "message overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC. For example, if the client has room for 3 messages, but calls `server.receive` and gets 50 messages, there's not much it can do but hold on to the extra 47 until other messages get acked/nacked.
 
 This value is set by default to a fairly conservatively low number. We strongly encourage setting this number as high as memory allows, since a low setting will artificially rate limit reception. Setting this value to -1 causes it to be unbounded.
 
 ## Subscription.ReceiveSettings.MaxOutstandingBytes
 
-This is the maximum amount of bytes that have been passed to the callback function that have not yet been acked or nacked. Note that the same message overflow can occur with `MaxOutstandingBytes` as with `MaxOutstandingMessages`.
+This is the maximum amount of bytes (message size) that are allowed to be processed by the callback function at a time. Once this limit is reached, the client waits for messages to be acked or nacked by the callback before requesting more messages from the server.
+
+Note that the same message overflow can occur with `MaxOutstandingBytes` as with `MaxOutstandingMessages`.
 
 The same advice as with `MaxOutstandingMessages` applies. Setting this value to -1 causes it to be unbounded.
 
