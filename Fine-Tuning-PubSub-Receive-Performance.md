@@ -28,7 +28,9 @@ The same advice as with `MaxOutstandingMessages` applies. Setting this value to 
 
 ## Subscription.ReceiveSettings.NumGoroutines
 
-This is the number of goroutines that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer. We generally encourage higher `NumGoroutines` values, since a low `NumGoroutines` value may cause a bottleneck. Note that higher values of `NumGoroutines` may cause greater buffer overflow.
+This is the number of goroutines that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
+
+We generally encourage higher `NumGoroutines` values as CPU availability allows, since a low `NumGoroutines` value may cause a bottleneck. Note that higher values of `NumGoroutines` may cause greater buffer overflow.
 
 # General tips
 
