@@ -14,11 +14,15 @@ The buffer holds a maximum of `MaxOutstandingMessages` messages or `MaxOutstandi
 
 This is the maximum amount of time that the client will extend a message's deadline. This value should be set as high as messages are expected to be processed, plus some buffer. It's fairly safe to set it quite high; the only downside is that it will take longer to recover from hanging programs. The higher the extension allowed, the longer it takes before the server considers messages lost and re-sends them to some other, healthy instance of your application.
 
+## Subscription.ReceiveSettings.MaxExtensionPeriod
+
+This is the maximum amount of time to extend each message's deadline per ModifyAckDeadline RPC. Normally, the deadline is determined by the 99th percentile of previous message processing times. However, if normal processing times takes 10 minutes but an error occurs while processing a message within 1 minute, a message will be stuck and held by the client for the remaining 9 minutes. By setting the maximum amount of time to extend a message's deadline on a per-RPC basis, you can decrease the amount of time before message redelivery when errors occur. However the downside is that more ModifyAckDeadline RPCs will be sent.
+
 ## Subscription.ReceiveSettings.MaxOutstandingMessages
 
 This is the maximum amount of messages that are allowed to be processed by the callback function at a time. Once this limit is reached, the client waits for messages to be acked or nacked by the callback before requesting more messages from the server.
 
-Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "message overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC. For example, if the client has room for 3 messages, but calls `server.receive` and gets 50 messages, there's not much it can do but hold on to the extra 47 until other messages get acked/nacked.
+Note that there may be more messages stored locally than `MaxOutstandingMessages`, which we'll describe as "message overflow". This is due to the fact that the client side does not have fine-grained control over how many messages the server sends in a single RPC. For example, if the client has room for 3 messages, but calls `server.receive` and gets 50 messages, there's not much it can do but hold on to the extra 47 until other messages get acked/nacked. This is true for the streaming pull RPC, but can be mitigated by using the synchronous pull function, by setting [`Subscription.ReceiveSettings.Synchronous`](#SubscriptionReceiveSettingsSynchronous) to true.
 
 This value is set by default to a fairly conservatively low number. We strongly encourage setting this number as high as memory allows, since a low setting will artificially rate limit reception. Setting this value to -1 causes it to be unbounded.
 
@@ -35,6 +39,12 @@ The same advice as with `MaxOutstandingMessages` applies. Setting this value to 
 This is the number of goroutines that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
 
 We generally encourage higher `NumGoroutines` values as CPU availability allows, since a low `NumGoroutines` value may cause a bottleneck to reception. However, an overly high value may negatively impact systems. Each goroutine has a chance to cause message overflow - more messages to be received than can be processed by the caller. These overflown messages sit idle until a message-being-processed is acked/nacked, freeing up space for an idle/overflown message to be processed. This is unfortunate: less overflown messages is better for the system. Had those messages not been pulled by the busy client, and instead been pulled by another (less busy) client, they might have been processed faster.
+
+Note, if using [synchronous mode](#SubscriptionReceiveSettingsSynchronous), `NumGoroutines` is capped at 1.
+
+## Subscription.ReceiveSettings.Synchronous
+
+This configures the underlying pull mechanism. By default, we recommend turning off Synchronous mode, as this uses the streaming pull RPC. The streaming RPC has the benefit of reducing overhead compared to synchronous pull, which issues a Pull RPC every time new messages need to be pulled. In contrast, streaming pull periodically receives messages from the Pub/Sub server over the long-lived stream. The downside is that with streaming pull, the server controls how many messages are sent, and the client does not have the fine grained control over how many messages are sent. With Pull, [`MaxOutstandingMessages`](#SubscriptionReceiveSettingsMaxOutstandingMessages) is fully respected since it tell the server how many messages to pull as part of the request. 
 
 # General tips
 
