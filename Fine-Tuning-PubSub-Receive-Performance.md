@@ -18,6 +18,10 @@ This is the maximum amount of time that the client will extend a message's deadl
 
 This is the maximum amount of time to extend each message's deadline per ModifyAckDeadline RPC. Normally, the deadline is determined by the 99th percentile of previous message processing times. However, if normal processing times takes 10 minutes but an error occurs while processing a message within 1 minute, a message will be stuck and held by the client for the remaining 9 minutes. By setting the maximum amount of time to extend a message's deadline on a per-RPC basis, you can decrease the amount of time before message redelivery when errors occur. However the downside is that more ModifyAckDeadline RPCs will be sent.
 
+## Subscription.ReceiveSettings.MinExtensionPeriod
+
+This is the minimum amount of time to extend each message's deadline per ModifyAckDeadline RPC. This is the complement setting of `MaxExtensionPeriod` and represents the lower bound of modack deadlines to send. If processing time is very low, we might want to issue less frequent ModifyAckDeadline RPCs rather than every 10 seconds. Setting both `MinExtensionPeriod` and `MaxExtensionPeriod` to the same value effectively removes the automatic derivation of deadlines and fixes it to the value you wish to extend your messages deadlines by each time.
+
 ## Subscription.ReceiveSettings.MaxOutstandingMessages
 
 This is the maximum amount of messages that are to be processed by the callback function at a time. Once this limit is reached, the client waits for messages to be acked or nacked by the callback before requesting more messages from the server.
