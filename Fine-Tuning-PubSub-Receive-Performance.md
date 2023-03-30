@@ -8,6 +8,8 @@ As the PubSub client receives messages from the PubSub server, it puts them into
 
 The buffer holds a maximum of `MaxOutstandingMessages` messages or `MaxOutstandingBytes` bytes, and the client stops requesting more messages from the server whenever the buffer is full. Messages in the buffer have an ack deadline; that is, the server keeps a deadline for each outstanding messages. When that deadline expires, the server considers the message lost and re-sends the message. Each message in the buffer automatically has their deadline periodically extended. If a message is held beyond its deadline - for example, if your program hangs - the message will be redelivered.
 
+This [medium post](https://medium.com/google-cloud/pub-sub-flow-control-batching-9ba9a75bce3b) describes tuning Pub/Sub performance in more detail.
+
 # Settings
 
 ## Subscription.ReceiveSettings.MaxExtension
