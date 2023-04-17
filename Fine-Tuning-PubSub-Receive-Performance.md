@@ -40,9 +40,11 @@ Similar to `MaxOutstandingMessages`, we recommend setting this higher to maximiz
 
 ## Subscription.ReceiveSettings.NumGoroutines
 
-This is the number of goroutines that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
+This is the number of goroutines, each with a StreamingPull stream) that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
 
-We generally encourage higher `NumGoroutines` values as CPU availability allows, since a low `NumGoroutines` value may cause a bottleneck to reception. However, an overly high value may negatively impact systems. Each goroutine has a chance to cause message overflow - more messages to be received than can be processed by the caller. These overflown messages sit idle until a message-being-processed is acked/nacked, freeing up space for an idle/overflown message to be processed. This is unfortunate: less overflown messages is better for the system. Had those messages not been pulled by the busy client, and instead been pulled by another (less busy) client, they might have been processed faster.
+The default value of 10 is sufficient for most workloads. Each stream can handle about 10 MB/s of messages, allowing for approximately 100 MB/s. This is the upper bound and assuming that messages are perfectly distributed across each stream. However, if your message throughput is lower than this, we recommend experimenting with a lower amount by starting at 1 and increasing from there. Reducing the number of streams can improve the performance as it reduces the changes of I/O bounding the application.
+
+If you have a higher throughput requirement, we generally do not recommend going above 100 NumGoroutines/streams. This can lead to adverse effects such as acks/modacks not succeeding in a reasonable amount of time, leading to message expiration. In these cases, we recommend horizontally scaling by increasing the number of subscriber client applications.
 
 Note, if using the deprecated [synchronous mode](#SubscriptionReceiveSettingsSynchronous), `NumGoroutines` is capped at 1.
 
