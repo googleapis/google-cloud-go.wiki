@@ -40,7 +40,7 @@ Similar to `MaxOutstandingMessages`, we recommend setting this higher to maximiz
 
 ## Subscription.ReceiveSettings.NumGoroutines
 
-This is the number of goroutines, each with a StreamingPull stream) that the client will spin out to receive messages from the Pubsub server. This setting affects the rate of message intake from server to local buffer.
+This is the number of goroutines spawned to receive messages from the Pubsub server, where each goroutine opens a StreamingPull stream. This setting affects the rate of message intake from server to local buffer.
 
 The default value of 10 is sufficient for most workloads. Each stream can handle about 10 MB/s of messages, allowing for approximately 100 MB/s. This is the upper bound and assuming that messages are perfectly distributed across each stream. However, if your message throughput is lower than this, we recommend experimenting with a lower amount by starting at 1 and increasing from there. Reducing the number of streams can improve the performance as it reduces the changes of I/O bounding the application.
 
