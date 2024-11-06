@@ -42,9 +42,10 @@ Similar to `MaxOutstandingMessages`, we recommend setting this higher to maximiz
 
 This is the number of goroutines spawned to receive messages from the Pubsub server, where each goroutine opens a StreamingPull stream. This setting affects the rate of message intake from server to local buffer.
 
-Setting this value to 1 is sufficient for most workloads. Each stream can handle about 10 MB/s of messages, so if you're throughput is under this, just set `NumGoroutines=1`. Reducing the number of streams can improve the performance as it reduces the changes of I/O bounding the application.
+Setting this value to 1 is sufficient for many workloads. Each stream can handle about 10 MB/s of messages, so if you're throughput is under this, just set `NumGoroutines=1`. Reducing the number of streams can improve the performance by decreasing overhead. 
+Currently, there is an issue where setting `NumGoroutines` greater than 1 results in poor behavior interacting with flow control. Since each StreamingPull stream has its own flow control, the server side flow control will not match what is available locally. The default for `NumGouroutines` is 10 for legacy reasons, but we strongly recommend setting NumGoroutines to 1.
 
-If you have a higher throughput requirement, we generally do not recommend going above 100 NumGoroutines/streams. This can lead to adverse effects such as acks/modacks not succeeding in a reasonable amount of time, leading to message expiration. In these cases, we recommend horizontally scaling by increasing the number of subscriber client applications.
+Going above 100 streams can lead to increasingly poor behavior, such as acks/modacks not succeeding in a reasonable amount of time, leading to message expiration. In these cases, we recommend horizontally scaling by increasing the number of subscriber client applications.
 
 Note, if using the deprecated [synchronous mode](#SubscriptionReceiveSettingsSynchronous), `NumGoroutines` is capped at 1.
 
